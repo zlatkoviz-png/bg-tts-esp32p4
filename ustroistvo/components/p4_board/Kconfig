@@ -1,0 +1,41 @@
+menu "Chipsee ESP32-P4 board"
+
+    choice P4_BOARD
+        prompt "Board"
+        default P4_BOARD_101
+        help
+            Pins, panel and on-board parts follow this choice
+            (components/p4_board/include/p4_board.h).
+
+        config P4_BOARD_050
+            bool "EPC-ESP32P4-050: 5\" 720 x 1280 ST7703 (landscape 1280 x 720)"
+        config P4_BOARD_070
+            bool "EPC-ESP32P4-070: 7\" 1024 x 600 (EK79007 or JD9165 panel)"
+        config P4_BOARD_101
+            bool "AIO-ESP32P4-101: 10.1\" 800 x 1280 JD9365 (landscape 1280 x 800)"
+    endchoice
+
+    choice P4_070_PANEL
+        prompt "EPC-ESP32P4-070 panel"
+        depends on P4_BOARD_070
+        default P4_070_PANEL_EK79007
+        help
+            The EPC-ESP32P4-070 has been built with two 7" 1024 x 600 MIPI-DSI panels.
+            Choose the one fitted; the other one stays black.
+
+        config P4_070_PANEL_EK79007
+            bool "EK79007 (first panel)"
+        config P4_070_PANEL_JD9165
+            bool "JD9165, BOE TV070WSQ-N11"
+    endchoice
+
+    config P4_DISPLAY_DIAGNOSTICS
+        bool "Display bring-up diagnostics"
+        default n
+        help
+            For a new panel: log the DSI settings, every start-up step, the
+            panel's ID and status registers and the frame rate, and show the
+            DSI host's own colour bars for 3 s before the UI. Start-up takes
+            about 3 s longer.
+
+endmenu

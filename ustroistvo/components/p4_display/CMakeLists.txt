@@ -1,0 +1,24 @@
+idf_component_register(
+    SRCS
+        "p4_display.c"
+        "st7703_panel_init_050.c"
+        "jd9365_boe_init_101.c"
+        "jd9165_boe_init_070.c"
+    INCLUDE_DIRS
+        "include"
+    PRIV_INCLUDE_DIRS
+        "private_include"
+    REQUIRES
+        esp_lcd
+    PRIV_REQUIRES
+        esp_driver_gpio
+        esp_driver_ledc
+        esp_hal_lcd
+        esp_hw_support
+        esp_timer
+        esp_lcd_ek79007
+        esp_lcd_jd9365
+        esp_lcd_st7703
+        p4_board
+        p4_io_expander_070
+)

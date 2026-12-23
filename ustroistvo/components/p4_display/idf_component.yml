@@ -1,0 +1,13 @@
+version: "1.0.0"
+
+targets:
+  - esp32p4
+
+dependencies:
+  idf:
+    version: ">=6.1.0"
+  # One panel driver per board; all are listed so any board builds. The
+  # EPC-ESP32P4-070 JD9165 panel needs none (jd9165_boe_init_070.c).
+  espressif/esp_lcd_ek79007: "^2.0.2"
+  espressif/esp_lcd_jd9365: "^2.0.2"
+  espressif/esp_lcd_st7703: "^2.0.2"

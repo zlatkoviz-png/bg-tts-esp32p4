@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Български глас</title>
+<style>
+:root{--fon:#f5f6f4;--kart:#fff;--t:#17211c;--tih:#5d6b64;--lin:#dde2de;--akc:#1d7a53;--akc2:#e3f1ea;--losho:#b23b34;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--fon:#111614;--kart:#1a211e;--t:#e9eeeb;--tih:#9caaa3;--lin:#2d3733;--akc:#4bb988;--akc2:#1f3a2e;--losho:#ec8a82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fon);color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.v{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin-bottom:20px}
+h1{font-size:26px;line-height:1.2;margin:0;letter-spacing:-.01em}
+h2{font-size:17px;margin:0}
+#sas{color:var(--tih)}#sas.g{color:var(--akc);font-weight:600}#sas.l{color:var(--losho);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--kart);border:1px solid var(--lin);border-radius:14px;padding:18px}
+section+section{margin-top:20px}
+textarea,input[type=text]{width:100%;background:var(--fon);color:var(--t);border:1px solid var(--lin);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:210px;resize:vertical;font-size:18px;line-height:1.55;margin-top:10px}
+textarea.vlachi{border:2px dashed var(--akc);background:var(--akc2)}
+:focus-visible{outline:2px solid var(--akc);outline-offset:2px}
+.red{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button,.fail{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--lin);background:var(--kart);color:var(--t);cursor:pointer;display:inline-flex;align-items:center}
+button:hover,.fail:hover{border-color:var(--akc)}
+button.gl{background:var(--akc);border-color:var(--akc);color:var(--kart)}
+button:disabled{opacity:.5;cursor:default}
+.fail input{position:absolute;opacity:0;width:1px;height:1px}
+.fail:focus-within{outline:2px solid var(--akc);outline-offset:2px}
+.tih{color:var(--tih);font-size:14px}
+label.s{display:flex;gap:10px;align-items:center;margin-left:auto}
+input[type=range]{accent-color:var(--akc);width:150px}
+ol{margin:12px 0 0;padding:0;list-style:none}
+ol li{padding:9px 0;border-top:1px solid var(--lin);font-size:17px;overflow-wrap:anywhere}
+ol li b{color:var(--akc)}
+ol li.sega{background:var(--akc2);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px}
+ol small{display:none;color:var(--tih);font-size:14px}ol.z small{display:block}
+ul{margin:12px 0 0;padding:0;list-style:none}
+ul li{border-top:1px solid var(--lin);padding:10px 0}
+ul strong{display:block;overflow-wrap:anywhere}
+ul .red{margin-top:6px;gap:6px}ul button{min-height:38px;padding:0 12px;font-size:14px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0}dt{color:var(--tih)}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sob{min-height:24px;margin-top:10px}#sob.l,#obs.l{color:var(--losho)}
+</style>
+</head>
+<body><div class="v">
+<header><h1>Български глас</h1><span id="sas" role="status">Свързвам се…</span></header>
+<main>
+<div>
+<section>
+<input type="text" id="ime" maxlength="80" placeholder="Име на текста (по желание)" aria-label="Име на текста">
+<textarea id="t" aria-label="Текст за четене" placeholder="Напишете текст или пуснете тук файл .txt"></textarea>
+<div class="red">
+<button class="gl" id="kazhi">Кажи на дисплея</button>
+<button id="chui">Чуй тук</button>
+<button id="spri">Спри</button>
+<button id="zap">Запази</button>
+<label class="s">Сила <input type="range" id="sila" min="0" max="100" value="80"></label>
+</div>
+<div id="sob" class="tih" aria-live="polite"></div>
+</section>
+<section>
+<div class="red" style="margin:0"><h2>Как го чете</h2><label class="tih" style="margin-left:auto"><input type="checkbox" id="zv"> покажи и звуците</label></div>
+<div class="tih">Ударената гласна е главна. Ако не е вярно, сложете ^ след правилната гласна: вълна^ или въ^лна.</div>
+<ol id="pro"></ol>
+</section>
+</div>
+<div>
+<section>
+<div class="red" style="margin:0"><h2>Запазени текстове</h2></div>
+<div class="red"><label class="fail">Качи файлове<input type="file" id="fail" accept=".txt,text/plain" multiple></label></div>
+<ul id="sp"></ul>
+</section>
+<section>
+<h2>Последно изговаряне</h2>
+<dl>
+<dt>По-бързо от говора</dt><dd id="m1">–</dd>
+<dt>Първи звук след</dt><dd id="m2">–</dd>
+<dt>Дължина на звука</dt><dd id="m3">–</dd>
+<dt>Прекъсвания</dt><dd id="m4">–</dd>
+<dt>Памет за гласа</dt><dd id="m5">–</dd>
+<dt>Свободна вътрешна памет</dt><dd id="m6">–</dd>
+<dt>Модел</dt><dd id="m7">–</dd>
+</dl>
+</section>
+<section>
+<h2>Екран</h2>
+<div class="red"><button id="zav">Завърти екрана</button></div>
+<div class="tih" style="margin-top:10px">Ако картината е наобратно спрямо стойката. Запомня се.</div>
+</section>
+<section>
+<h2>Обновяване</h2>
+<dl><dt>Програма</dt><dd id="v1">–</dd><dt>Таблици за четене</dt><dd id="v2">–</dd></dl>
+<div class="red"><label class="fail" id="obl">Качи обновяване<input type="file" id="obn" accept=".bgu"></label></div>
+<div id="obs" class="tih" aria-live="polite" style="margin-top:10px">Приема само файлове .bgu, подписани с ключа на тази програма. Ако новото не тръгне, дисплеят сам се връща към старото.</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+const $=i=>document.getElementById(i),t=$('t');let otv=0,audio=null,sega='',spira=0;
+const ch=(x,d=1)=>x.toLocaleString('bg-BG',{minimumFractionDigits:d,maximumFractionDigits:d});
+function sob(s,l){$('sob').textContent=s;$('sob').className=l?'l':'tih'}
+async function api(p,o={}){let r;try{r=await fetch('/api/'+p,o)}catch(e){throw Error('Дисплеят не отговаря. Проверете кабела или Wi-Fi.')}if(!r.ok)throw Error(await r.text()||'Грешка '+r.status);return r}
+const post=(p,b)=>api(p,{method:'POST',body:b||''});
+$('zav').onclick=()=>post('zavyrti?v=2').then(()=>sob('Екранът е завъртян.')).catch(e=>sob(e.message,1));
+function tekst(){const s=t.value.trim();if(!s){sob('Първо напишете текст.',1);t.focus()}return s}
+const pazi=f=>async e=>{try{await f(e)}catch(x){sob(x.message,1)}};
+$('kazhi').onclick=pazi(async()=>{const s=tekst();if(!s)return;await post('spri');await post('kazhi',s);sob('')});
+$('spri').onclick=pazi(async()=>{spira++;if(audio){audio.close();audio=null}await post('spri')});
+$('sila').onchange=pazi(e=>post('sila?v='+e.target.value));
+$('chui').onclick=pazi(async()=>{
+  const s=tekst();if(!s)return;if(audio)audio.close();const a=audio=new AudioContext(),n=++spira;let kr=a.currentTime+.25,ost=new Uint8Array(0),vs=0;
+  $('chui').disabled=true;sob('Дисплеят прави звука…');
+  try{const r=(await post('zvuk',s)).body.getReader();
+    for(;;){const{done,value}=await r.read();if(done||n!==spira)break;const b=new Uint8Array(ost.length+value.length);b.set(ost);b.set(value,ost.length);const k=b.length>>1;ost=b.slice(k*2);if(!k)continue;
+      const d=new DataView(b.buffer,0,k*2),f=a.createBuffer(1,k,22050),c=f.getChannelData(0);for(let i=0;i<k;i++)c[i]=d.getInt16(i*2,true)/32768;
+      const q=a.createBufferSource();q.buffer=f;q.connect(a.destination);kr=Math.max(kr,a.currentTime+.05);q.start(kr);kr+=k/22050;vs+=k}
+    if(n===spira)sob(vs?'Чува се в този браузър, '+ch(vs/22050)+' секунди.':'Няма звук.',!vs)}
+  finally{$('chui').disabled=false}});
+async function prochit(){const s=t.value.trim(),n=++otv;if(!s){$('pro').replaceChildren();return}
+  const j=await(await post('prochit',s)).json();if(n!==otv)return;
+  $('pro').replaceChildren(...j.map(x=>{const l=document.createElement('li');l.dataset.p=x.p;for(const c of x.p)if('АЕИОУЪЮЯ'.includes(c)){const b=document.createElement('b');b.textContent=c;l.append(b)}else l.append(c);const m=document.createElement('small');m.textContent=x.z;l.append(m);return l}));belezhi()}
+function belezhi(){for(const l of $('pro').children)l.classList.toggle('sega',!!sega&&l.dataset.p===sega)}
+let ch0;t.oninput=()=>{clearTimeout(ch0);ch0=setTimeout(()=>prochit().catch(e=>sob(e.message,1)),400)};
+$('zv').onchange=e=>$('pro').classList.toggle('z',e.target.checked);
+let red=null;
+async function spisyk(){const j=await(await api('tekstove')).json();j.sort((a,b)=>b.id-a.id);
+  $('sp').replaceChildren(...(j.length?j.map(x=>{const l=document.createElement('li'),s=document.createElement('strong'),r=document.createElement('div');s.textContent=x.ime||'Без име';r.className='red';
+    const k=(n,f)=>{const b=document.createElement('button');b.textContent=n;b.onclick=pazi(f);r.append(b)};
+    const zem=async()=>{const q=await(await api('tekst?id='+x.id)).text(),i=q.indexOf('\n');return[q.slice(0,i),q.slice(i+1)]};
+    k('Кажи',async()=>{const[,q]=await zem();await post('spri');await post('kazhi',q)});
+    k('Отвори',async()=>{const[i,q]=await zem();$('ime').value=i;t.value=q;red=x.id;await prochit();t.focus()});
+    k('Изтрий',async()=>{if(!confirm('Да изтрия ли „'+(x.ime||'Без име')+'“?'))return;await api('tekst?id='+x.id,{method:'DELETE'});if(red===x.id)red=null;await spisyk()});
+    l.append(s,r);return l}):[Object.assign(document.createElement('li'),{className:'tih',textContent:'Още няма запазени текстове.'})]))}
+const ime=s=>s.replace(/\s+/g,' ').trim().slice(0,80);
+$('zap').onclick=pazi(async()=>{const s=tekst();if(!s)return;const i=ime($('ime').value)||ime(s).slice(0,40);const r=await(await post('tekst'+(red?'?id='+red:''),i+'\n'+s)).json();red=r.id;$('ime').value=i;sob('Запазено в дисплея.');await spisyk()});
+$('ime').oninput=()=>{if(!$('ime').value&&!t.value)red=null};
+async function kachi(F){let k=0;for(const f of F){const b=await f.arrayBuffer();let s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){s=new TextDecoder('windows-1251').decode(b)}
+    s=s.replace(/\r\n?/g,'\n').trim();if(!s)throw Error('Файлът „'+f.name+'“ е празен.');if(new Blob([s]).size>120000)throw Error('Файлът „'+f.name+'“ е над 120 KB. Разделете го на части.');
+    const i=ime(f.name.replace(/\.[^.]*$/,'')),r=await(await post('tekst',i+'\n'+s)).json();k++;if(F.length===1){$('ime').value=i;t.value=s;red=r.id;await prochit()}}
+  sob(k===1?'Файлът е качен в дисплея.':'Качени файлове: '+k+'.');await spisyk()}
+$('fail').onchange=pazi(async e=>{try{await kachi([...e.target.files])}finally{e.target.value=''}});
+t.ondragover=e=>{e.preventDefault();t.classList.add('vlachi')};t.ondragleave=()=>t.classList.remove('vlachi');
+t.ondrop=pazi(async e=>{t.classList.remove('vlachi');if(e.dataTransfer.files.length){e.preventDefault();await kachi([...e.dataTransfer.files])}});
+$('obn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const x=new XMLHttpRequest(),o=(s,l)=>{$('obs').textContent=s;$('obs').className=l?'l':'tih'};x.open('POST','/api/obnovi');
+  x.upload.onprogress=q=>o('Качва се: '+Math.round(q.loaded*100/q.total)+' %');x.onerror=()=>o('Връзката прекъсна. Старото остава.',1);x.onload=()=>{o(x.responseText,x.status!==200);if(x.status===200)setTimeout(async()=>{for(let i=0;i<60;i++){try{const s=await(await fetch('/api/sast')).json();o('Готово. Дисплеят работи с програма '+s.versia+', глас „'+s.model+'“.');return}catch(_){await new Promise(r=>setTimeout(r,1000))}}o('Дисплеят не се върна за минута. Проверете захранването и мрежата.',1)},4000)};x.send(f)};
+let pyrvo=1;
+async function sast(){const e=$('sas');try{const s=await(await api('sast')).json();sega=s.govori?s.prochit:'';belezhi();
+    e.className=s.greshka?'l':s.govori?'g':'';e.textContent=s.greshka?s.greshka:s.govori?'Говори'+(s.chaka?', чакат още '+s.chaka:''):'Готов';
+    if(pyrvo){$('sila').value=s.sila;pyrvo=0}
+    if(s.smqtane>.01){$('m1').textContent=ch(s.zvuk/s.smqtane)+' пъти';$('m2').textContent=s.parvi_ms<0?'–':ch(s.parvi_ms/1000,2)+' s';$('m3').textContent=ch(s.zvuk)+' s';$('m4').textContent=s.prekysvaniq;$('m5').textContent=Math.round(s.rabotna/1024)+' KB'}
+    $('m6').textContent=Math.round(s.vatreshna/1024)+' KB';$('m7').textContent=(s.model||'–')+(s.int8?' (int8)':'');$('v1').textContent=s.versia||'–';$('v2').textContent=s.tablici||'–'}
+  catch(x){e.className='l';e.textContent='Няма връзка с дисплея'}setTimeout(sast,document.hidden?3000:700)}
+sast();spisyk().catch(e=>sob(e.message,1));
+</script>
+</body></html>

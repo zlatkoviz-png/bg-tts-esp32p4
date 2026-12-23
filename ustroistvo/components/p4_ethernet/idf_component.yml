@@ -1,0 +1,9 @@
+version: "1.0.0"
+
+targets:
+  - esp32p4
+
+dependencies:
+  idf:
+    version: ">=6.1.0"
+  espressif/ip101: "^1.1.0"
